@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende Mecánica Automotriz | Taller Colegio Valverde - Inst. Brayan Amado</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            valverde: {
+              blue: '#00338D',
+              darkBlue: '#001E5A',
+              accentBlue: '#0066FF',
+              gold: '#E5A823',
+              goldHover: '#c89018',
+              gray: '#888888',
+              darkBg: '#080c14',
+              cardBg: '#111827',
+              cardHover: '#1f2937',
+              glowBlue: '#00f0ff'
+            }
+          },
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #080c14;
+      color: #f1f5f9;
+      position: relative;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 51, 141, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(229, 168, 35, 0.2) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080c14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00338D;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5A823;
+    }
+
+    /* Animations */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.8); }
+      70% { box-shadow: 0 0 0 15px rgba(229, 168, 35, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 168, 35, 0); }
+    }
+    .pulse-btn {
+      animation: pulseGlow 2s infinite;
+    }
+
+    /* Glow Effects */
+    .glow-gold {
+      box-shadow: 0 0 25px rgba(229, 168, 35, 0.4);
+    }
+    .glow-gold:hover {
+      box-shadow: 0 0 38px rgba(229, 168, 35, 0.7);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-100">
+
+  <header class="sticky top-0 z-50 bg-valverde-darkBg/95 backdrop-blur-md border-b border-valverde-blue/40 shadow-xl shadow-black/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- BRANDING / LOGO WITH CAR & GEAR INTEGRATION -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <!-- Custom SVG Logo: Car silhouette combined with gear wheel -->
+          <div class="relative w-12 h-12 flex-shrink-0 bg-valverde-darkBlue rounded-xl p-1.5 border border-valverde-gold/50 shadow-md group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <!-- Outer gear teeth -->
+              <path d="M50 10 L55 18 L65 15 L67 25 L77 26 L75 36 L84 40 L79 49 L86 56 L79 62 L83 71 L73 74 L73 84 L63 83 L59 92 L50 88 L41 92 L37 83 L27 84 L27 74 L17 71 L21 62 L14 56 L21 49 L16 40 L25 36 L23 26 L33 25 L35 15 L45 18 Z" fill="#00338D" stroke="#E5A823" stroke-width="2"/>
+              <!-- Inner circle -->
+              <circle cx="50" cy="50" r="30" fill="#080c14" />
+              <!-- Stylized Sports Car Silhouette -->
+              <path d="M 26 58 C 30 50, 36 44, 46 44 L 58 44 C 66 44, 72 49, 76 58 L 78 62 C 80 62, 82 64, 82 66 L 82 70 C 82 71, 80 72, 78 72 L 22 72 C 20 72, 18 71, 18 70 L 18 66 C 18 64, 20 62, 22 62 Z" fill="#E5A823" />
+              <!-- Car Windows -->
+              <path d="M 44 47 L 54 47 C 58 47, 61 50, 63 53 L 42 53 Z" fill="#080c14" />
+              <!-- Wheels -->
+              <circle cx="34" cy="70" r="6" fill="#ffffff" stroke="#00338D" stroke-width="2" />
+              <circle cx="66" cy="70" r="6" fill="#ffffff" stroke="#00338D" stroke-width="2" />
+            </svg>
+          </div>
+          
+          <div class="flex flex-col">
+            <span class="font-heading font-black text-lg md:text-xl tracking-tight text-white leading-none">
+              TALLER <span class="text-valverde-gold">COLEGIO VALVERDE</span>
+            </span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-widest text-slate-300 uppercase mt-0.5">
+              Instructor Brayan Amado &bull; Mecánica Automotriz
+            </span>
+          </div>
+        </a>
+
+        <!-- QUICK CONTACT BADGES (DESKTOP) -->
+        <div class="hidden xl:flex items-center gap-3 text-xs font-semibold">
+          <div class="flex items-center gap-2 bg-valverde-blue/30 border border-valverde-gold/40 px-3 py-1.5 rounded-full">
+            <i class="fa-solid fa-user-gear text-valverde-gold"></i>
+            <span class="text-slate-200">Instructor: <strong class="text-valverde-gold">Brayan Amado</strong></span>
+          </div>
+
+          <a href="https://wa.me/50247462397" target="_blank" class="flex items-center gap-1.5 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-300 px-3 py-1.5 rounded-full transition-all">
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>+502 4746-2397</span>
+          </a>
+
+          <a href="https://instagram.com/__brayan_prz" target="_blank" class="flex items-center gap-1.5 bg-pink-600/30 hover:bg-pink-600/50 border border-pink-500/50 text-pink-300 px-3 py-1.5 rounded-full transition-all">
+            <i class="fa-brands fa-instagram text-pink-400"></i>
+            <span>@__brayan_prz</span>
+          </a>
+
+          <a href="mailto:perezbrayann17@gmail.com" class="flex items-center gap-1.5 bg-sky-600/30 hover:bg-sky-600/50 border border-sky-500/50 text-sky-300 px-3 py-1.5 rounded-full transition-all">
+            <i class="fa-solid fa-envelope text-sky-400"></i>
+            <span>perezbrayann17@gmail.com</span>
+          </a>
+        </div>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-valverde-gold focus:outline-none p-2" onclick="toggleMobileMenu()">
+          <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- DESKTOP NAVIGATION LINKS -->
+      <nav class="hidden md:block border-t border-slate-800/80 py-2">
+        <ul class="flex justify-center space-x-1 lg:space-x-3 text-xs lg:text-sm font-semibold text-slate-300 uppercase tracking-wider">
+          <li><a href="#inicio" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block"><i class="fa-solid fa-house mr-1 text-valverde-gold"></i> Inicio</a></li>
+          <li><a href="#cremallera-seccion" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block text-valverde-gold font-bold"><i class="fa-solid fa-dharmachakra mr-1"></i> Cremallera</a></li>
+          <li><a href="#componentes" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block"><i class="fa-solid fa-microchip mr-1 text-valverde-gold"></i> Componentes</a></li>
+          <li><a href="#sistemas" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block"><i class="fa-solid fa-gears mr-1 text-valverde-gold"></i> Sistemas</a></li>
+          <li><a href="#marcas" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block"><i class="fa-solid fa-car mr-1 text-valverde-gold"></i> Marcas</a></li>
+          <li><a href="#asistente" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md hover:bg-white/5 inline-block"><i class="fa-solid fa-robot mr-1 text-valverde-gold"></i> Asistente & Tips</a></li>
+          <li><a href="#evaluacion" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md bg-valverde-blue/40 border border-valverde-blue text-white"><i class="fa-solid fa-graduation-cap mr-1 text-valverde-gold"></i> Examen</a></li>
+          <li><a href="#contacto" class="hover:text-valverde-gold transition-colors py-2 px-2.5 rounded-md bg-valverde-gold/20 border border-valverde-gold/40 text-valverde-gold"><i class="fa-solid fa-address-book mr-1"></i> Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 space-y-2">
+        <div class="px-3 py-2 bg-valverde-blue/20 rounded-lg mb-2 border border-valverde-gold/30 text-xs">
+          <p class="text-slate-300">Instructor: <strong class="text-valverde-gold">Brayan Amado</strong></p>
+          <p class="text-slate-400 mt-0.5">Taller Colegio Valverde</p>
+        </div>
+        <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-valverde-blue hover:text-white"><i class="fa-solid fa-house w-6 text-valverde-gold"></i> Inicio</a>
+        <a href="#cremallera-seccion" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-valverde-gold hover:bg-valverde-blue hover:text-white font-bold"><i class="fa-solid fa-dharmachakra w-6"></i> Cremallera Hidráulica (Especial)</a>
+        <a href="#componentes" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-valverde-blue hover:text-white"><i class="fa-solid fa-microchip w-6 text-valverde-gold"></i> Componentes del Auto</a>
+        <a href="#sistemas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-valverde-blue hover:text-white"><i class="fa-solid fa-gears w-6 text-valverde-gold"></i> Sistemas del Automóvil</a>
+        <a href="#marcas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-valverde-blue hover:text-white"><i class="fa-solid fa-car w-6 text-valverde-gold"></i> Marcas e Ingeniería</a>
+        <a href="#asistente" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-valverde-blue hover:text-white"><i class="fa-solid fa-robot w-6 text-valverde-gold"></i> Asistente Virtual & Tips</a>
+        <a href="#evaluacion" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md bg-valverde-blue text-white font-bold"><i class="fa-solid fa-graduation-cap w-6 text-valverde-gold"></i> Realizar Examen</a>
+        <a href="#contacto" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md bg-valverde-gold text-valverde-darkBg font-bold"><i class="fa-solid fa-address-book w-6"></i> Contactar a Brayan Amado</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="inicio" class="relative py-12 lg:py-20 overflow-hidden border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- HERO TEXT COLUMN -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-valverde-blue/40 border border-valverde-accentBlue/40 text-blue-300 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6 shadow-sm">
+          <i class="fa-solid fa-screwdriver-wrench text-valverde-gold"></i> TALLER COLEGIO VALVERDE
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+          Aprende Mecánica Automotriz Práctica y Profesional
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Aprende el despiece, funcionamiento, diagnóstico y armado paso a paso de la <strong class="text-valverde-gold underline decoration-valverde-gold/50">Cremallera Hidráulica</strong>, motores, sistemas de dirección, frenos y marcas de vehículos con el instructor <strong class="text-white">Brayan Amado</strong>.
+        </p>
+
+        <!-- MAIN ACTION BUTTONS -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+          <button onclick="abrirModalComponente('cremallera')" class="w-full sm:w-auto px-7 py-4 bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black rounded-xl shadow-xl transition-all flex items-center justify-center gap-3 transform hover:-translate-y-0.5 text-sm sm:text-base glow-gold pulse-btn">
+            <i class="fa-solid fa-dharmachakra text-xl"></i>
+            <span>¡APACHA AQUÍ PARA VER CREMALLERA!</span>
+          </button>
+          
+          <a href="#sistemas" class="w-full sm:w-auto px-6 py-4 bg-valverde-blue/30 hover:bg-valverde-blue border border-valverde-blue text-white font-bold rounded-xl transition-all text-center text-sm sm:text-base">
+            <i class="fa-solid fa-gears mr-2 text-valverde-gold"></i> Elegir Sistema a Aprender
+          </a>
+        </div>
+
+        <!-- QUICK CONTACT BAR -->
+        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-semibold">
+          <span class="text-slate-400">Contacto Directo:</span>
+          <a href="https://wa.me/50247462397" target="_blank" class="inline-flex items-center gap-1.5 bg-slate-900 border border-emerald-500/40 text-emerald-400 px-3 py-1.5 rounded-lg hover:bg-emerald-950/40 transition-colors">
+            <i class="fa-brands fa-whatsapp text-sm"></i> +502 4746-2397
+          </a>
+          <a href="https://instagram.com/__brayan_prz" target="_blank" class="inline-flex items-center gap-1.5 bg-slate-900 border border-pink-500/40 text-pink-400 px-3 py-1.5 rounded-lg hover:bg-pink-950/40 transition-colors">
+            <i class="fa-brands fa-instagram text-sm"></i> @__brayan_prz
+          </a>
+          <a href="mailto:perezbrayann17@gmail.com" class="inline-flex items-center gap-1.5 bg-slate-900 border border-sky-500/40 text-sky-400 px-3 py-1.5 rounded-lg hover:bg-sky-950/40 transition-colors">
+            <i class="fa-solid fa-envelope text-sm"></i> perezbrayann17@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-md bg-valverde-cardBg/90 backdrop-blur-xl border-2 border-valverde-gold/70 rounded-3xl p-6 shadow-2xl shadow-black/90 group hover:border-valverde-gold transition-all duration-300">
+          
+          <div class="absolute -top-3 -right-3 bg-valverde-gold text-valverde-darkBg text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+            ⭐ Módulo Destacado
+          </div>
+
+          <!-- SVG GRAPHIC DIAGRAM OF CREMALLERA -->
+          <div class="relative h-56 bg-slate-950 rounded-2xl border border-slate-800 flex flex-col items-center justify-center p-3 overflow-hidden mb-4 group-hover:border-valverde-gold/50 transition-colors">
+            
+            <svg class="w-full h-40 text-valverde-gold" viewBox="0 0 400 140" fill="none" stroke="currentColor">
+              <!-- Central rack shaft -->
+              <rect x="50" y="60" width="300" height="20" rx="4" fill="#1e293b" stroke="#E5A823" stroke-width="2" />
+              <!-- Teeth -->
+              <path d="M 120 60 L 125 68 L 130 60 M 135 60 L 140 68 L 145 60 M 150 60 L 155 68 L 160 60 M 165 60 L 170 68 L 175 60" stroke="#0066FF" stroke-width="2.5" />
+              <!-- Pinion Housing -->
+              <rect x="120" y="20" width="48" height="42" rx="5" fill="#00338D" stroke="#E5A823" stroke-width="2" />
+              <!-- Steering Shaft Input -->
+              <line x1="144" y1="20" x2="144" y2="5" stroke="#E5A823" stroke-width="4" stroke-dasharray="3 3" />
+              <!-- Tie rod ends (Rótulas) -->
+              <circle cx="30" cy="70" r="12" fill="#00338D" stroke="#ffffff" stroke-width="2" />
+              <line x1="42" y1="70" x2="50" y2="70" stroke="#ffffff" stroke-width="4" />
+              <circle cx="370" cy="70" r="12" fill="#00338D" stroke="#ffffff" stroke-width="2" />
+              <line x1="350" y1="70" x2="358" y2="70" stroke="#ffffff" stroke-width="4" />
+              <!-- Hydraulic Ports -->
+              <circle cx="210" cy="60" r="5" fill="#0066FF" />
+              <circle cx="260" cy="60" r="5" fill="#0066FF" />
+              <!-- Hydraulic Lines -->
+              <path d="M 144 35 Q 180 15 210 60" stroke="#0066FF" stroke-width="2" fill="none" />
+              <path d="M 155 35 Q 210 10 260 60" stroke="#00f0ff" stroke-width="2" fill="none" />
+            </svg>
+
+            <div class="absolute bottom-2 left-2 right-2 flex justify-between text-[10px] font-mono text-valverde-gold bg-slate-900/90 px-2 py-1 rounded border border-slate-800">
+              <span>Rótula Ext.</span>
+              <span>Barra Dentada</span>
+              <span>Válvula Rotativa</span>
+              <span>Rótula Ext.</span>
+            </div>
+          </div>
+
+          <div class="text-center space-y-2 mb-4">
+            <h3 class="font-heading font-black text-xl text-white">Cremallera Hidráulica Completa</h3>
+            <p class="text-xs text-slate-300">
+              Presiona para aprender para qué sirve, cómo funciona, despiece, guía de armado y desarmado paso a paso.
+            </p>
+          </div>
+
+          <button onclick="abrirModalComponente('cremallera')" class="w-full py-3.5 bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg text-sm">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <span>¡APACHA Y VER TODO DE LA CREMALLERA!</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="cremallera-seccion" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-valverde-cardBg border-2 border-valverde-gold rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+      
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8 border-b border-slate-800 pb-6">
+        <div>
+          <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+            Módulo Especializado de Dirección
+          </span>
+          <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-2">
+            Todo Sobre la Cremallera Hidráulica
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">
+            Instructor Brayan Amado &bull; Taller Colegio Valverde
+          </p>
+        </div>
+
+        <button onclick="abrirModalComponente('cremallera')" class="px-6 py-3 bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black rounded-xl transition-all text-xs sm:text-sm flex items-center gap-2 shadow-lg glow-gold">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+          <span>Abrir Visor Interactivo</span>
+        </button>
+      </div>
+
+      <!-- 4 KEY MODULE PREVIEW CARDS FOR CREMALLERA -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        
+        <div onclick="abrirModalComponente('cremallera')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 p-5 rounded-2xl cursor-pointer transition-all hover:border-valverde-gold group">
+          <div class="w-10 h-10 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm mb-1">1. ¿Para qué sirve?</h4>
+          <p class="text-slate-400 leading-relaxed">Convierte la rotación del volante en desplazamiento lateral de las ruedas con asistencia a alta presión (80-100 bar).</p>
+        </div>
+
+        <div onclick="abrirModalComponente('cremallera')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 p-5 rounded-2xl cursor-pointer transition-all hover:border-valverde-gold group">
+          <div class="w-10 h-10 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm mb-1">2. ¿Cómo funciona?</h4>
+          <p class="text-slate-400 leading-relaxed">La válvula rotativa conmuta el paso de aceite ATF que empuja el pistón hidráulico interno sin esfuerzo físico.</p>
+        </div>
+
+        <div onclick="abrirModalComponente('cremallera')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 p-5 rounded-2xl cursor-pointer transition-all hover:border-valverde-gold group">
+          <div class="w-10 h-10 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-cubes"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm mb-1">3. Despiece y Partes</h4>
+          <p class="text-slate-400 leading-relaxed">Barra dentada, retenes de teflón/vitón, fuelles de caucho, bieletas axiales y rótulas exteriores.</p>
+        </div>
+
+        <div onclick="abrirModalComponente('cremallera')" class="bg-slate-950 hover:bg-slate-900 border border-slate-800 p-5 rounded-2xl cursor-pointer transition-all hover:border-valverde-gold group">
+          <div class="w-10 h-10 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm mb-1">4. Armado y Desarmado</h4>
+          <p class="text-slate-400 leading-relaxed">Pasos explicados para extracción de retenes, torque del piñón, instalación de fuelles y purgado del circuito.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="componentes" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+    <div class="text-center mb-12">
+      <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+        Módulos Prácticos de Taller
+      </span>
+      <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-3">
+        Explorador de Componentes del Automóvil
+      </h2>
+      <div class="w-20 h-1 bg-valverde-gold mx-auto my-3 rounded-full"></div>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+        Presiona cualquier componente para ver su función completa, funcionamiento mecánico/hidráulico, despiece y procedimiento de taller.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- COMPONENTE 1: CREMALLERA -->
+      <div class="bg-valverde-cardBg border-2 border-valverde-gold rounded-2xl overflow-hidden shadow-2xl hover:border-valverde-gold transition-all duration-300 flex flex-col justify-between group">
+        <div>
+          <div class="relative h-48 bg-slate-950 flex items-center justify-center p-4 border-b border-slate-800">
+            <div class="w-24 h-24 rounded-full bg-valverde-blue/30 border-2 border-valverde-gold flex items-center justify-center text-valverde-gold text-4xl group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-dharmachakra"></i>
+            </div>
+            <span class="absolute top-3 right-3 bg-valverde-gold text-valverde-darkBg text-xs font-black px-3 py-1 rounded-full uppercase">
+              Estrella
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h3 class="font-heading text-xl font-bold text-white mb-2 group-hover:text-valverde-gold transition-colors">
+              Cremallera Hidráulica
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+              Mecanismo que convierte la rotación del volante en desplazamiento lateral de las ruedas con asistencia hidráulica a alta presión (80-100 bar).
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-valverde-gold">
+              <span class="bg-slate-900 border border-slate-700 px-2 py-0.5 rounded">Retenes Vitón</span>
+              <span class="bg-slate-900 border border-slate-700 px-2 py-0.5 rounded">Válvula Rotativa</span>
+              <span class="bg-slate-900 border border-slate-700 px-2 py-0.5 rounded">Bieletas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0">
+          <button onclick="abrirModalComponente('cremallera')" class="w-full py-3 bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Ver Todo (Para qué sirve y Armado)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPONENTE 2: BOMBA DE DIRECCION -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-blue/80 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 flex flex-col justify-between group">
+        <div>
+          <div class="relative h-48 bg-slate-950 flex items-center justify-center p-4 border-b border-slate-800">
+            <div class="w-24 h-24 rounded-full bg-slate-900 border border-valverde-blue flex items-center justify-center text-valverde-blue text-4xl group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <span class="absolute top-3 right-3 bg-valverde-blue text-white text-xs font-bold px-3 py-1 rounded-full">
+              Presión
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h3 class="font-heading text-xl font-bold text-white mb-2 group-hover:text-valverde-gold transition-colors">
+              Bomba de Dirección
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+              Bomba de paletas impulsada por la correa del motor que succiona fluido ATF del depósito y lo presuriza hacia la cremallera.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-400">
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Polea</span>
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Paletas</span>
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Válvula Alivio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0">
+          <button onclick="abrirModalComponente('bomba')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-valverde-gold border border-valverde-gold/30 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Ver Funcionamiento y Despiece</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPONENTE 3: BLOQUE DE MOTOR -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-blue/80 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 flex flex-col justify-between group">
+        <div>
+          <div class="relative h-48 bg-slate-950 flex items-center justify-center p-4 border-b border-slate-800">
+            <div class="w-24 h-24 rounded-full bg-slate-900 border border-valverde-gold flex items-center justify-center text-valverde-gold text-4xl group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-car-battery"></i>
+            </div>
+            <span class="absolute top-3 right-3 bg-red-900/60 text-red-300 border border-red-500/30 text-xs font-bold px-3 py-1 rounded-full">
+              Motor
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h3 class="font-heading text-xl font-bold text-white mb-2 group-hover:text-valverde-gold transition-colors">
+              Bloque de Motor & Pistones
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+              Núcleo térmico donde ocurre la combustión. Transforma la fuerza de las explosiones en movimiento rotativo en el cigüeñal.
+            </p>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-400">
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Pistones</span>
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Cigüeñal</span>
+              <span class="bg-slate-900 border border-slate-800 px-2 py-0.5 rounded">Bielas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 pt-0">
+          <button onclick="abrirModalComponente('motor')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-valverde-gold border border-valverde-gold/30 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Ver Funcionamiento y Armado</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="componentModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-valverde-cardBg border-2 border-valverde-gold w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden animate-modal my-6">
+      
+      <!-- MODAL HEADER -->
+      <div class="bg-valverde-darkBlue p-4 sm:p-6 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-valverde-gold/20 border border-valverde-gold flex items-center justify-center text-valverde-gold text-lg">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <div>
+            <h3 id="modalComponentTitle" class="font-heading text-lg sm:text-xl font-extrabold text-white">
+              Cremallera Hidráulica de Dirección
+            </h3>
+            <p class="text-xs text-valverde-gold">Taller Colegio Valverde &bull; Instructor Brayan Amado</p>
+          </div>
+        </div>
+
+        <button onclick="cerrarModalComponente()" class="w-9 h-9 bg-white/10 hover:bg-red-600 text-white rounded-full flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- MODAL TAB NAVIGATION -->
+      <div class="flex border-b border-slate-800 bg-black/50 overflow-x-auto text-xs sm:text-sm">
+        <button id="tabBtn1" onclick="cambiarTabModal('queSirve')" class="px-4 sm:px-6 py-3 font-bold text-valverde-gold border-b-2 border-valverde-gold flex items-center gap-2 whitespace-nowrap bg-white/5">
+          <i class="fa-solid fa-circle-question"></i> ¿Para qué sirve?
+        </button>
+        <button id="tabBtn2" onclick="cambiarTabModal('comoFunciona')" class="px-4 sm:px-6 py-3 font-bold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-gears"></i> ¿Cómo funciona?
+        </button>
+        <button id="tabBtn3" onclick="cambiarTabModal('despiece')" class="px-4 sm:px-6 py-3 font-bold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-cubes"></i> Despiece y Partes
+        </button>
+        <button id="tabBtn4" onclick="cambiarTabModal('armado')" class="px-4 sm:px-6 py-3 font-bold text-slate-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-screwdriver-wrench"></i> Armado y Desarmado
+        </button>
+      </div>
+
+      <!-- MODAL BODY CONTENT -->
+      <div class="p-5 sm:p-6 max-h-[65vh] overflow-y-auto">
+        
+        <!-- TAB 1: PARA QUE SIRVE -->
+        <div id="tabContent_queSirve" class="space-y-4">
+          <h4 class="font-heading font-bold text-lg text-valverde-gold" id="modalSirveHeader">Función Principal en el Automóvil</h4>
+          <p class="text-slate-300 text-sm leading-relaxed" id="modalTextSirve">
+            La <strong>cremallera hidráulica de dirección</strong> es el mecanismo encargado de convertir el giro rotativo del volante ejercido por el conductor en un movimiento rectilíneo transversal que orienta las ruedas delanteras.
+          </p>
+
+          <div class="bg-valverde-blue/20 border-l-4 border-valverde-blue p-4 rounded-r-xl">
+            <h5 class="font-bold text-white text-sm mb-1">Importancia Técnica en Taller:</h5>
+            <p class="text-xs text-slate-300" id="modalImportanceText">
+              Facilita el control total de la dirección del vehículo sin esfuerzo físico brusco, absorbiendo impactos del terreno y manteniendo alineadas las ruedas en carretera.
+            </p>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+            <h5 class="font-bold text-white text-xs uppercase tracking-wider mb-2 text-valverde-gold">Partes Clave en este Módulo:</h5>
+            <div id="modalPartsBadges" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <!-- Dynamically rendered parts badges -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: COMO FUNCIONA -->
+        <div id="tabContent_comoFunciona" class="hidden space-y-4">
+          <h4 class="font-heading font-bold text-lg text-valverde-gold">Principio de Operación y Hidráulica</h4>
+          <p class="text-slate-300 text-sm leading-relaxed" id="modalHowItWorksText">
+            Cuando el conductor gira el volante, la barra de la columna transmite movimiento al piñón de ataque. La válvula rotativa abre conductos hidráulicos que inyectan aceite ATF a presión en uno de los lados del cilindro neumático/hidráulico, empujando el pistón con soltura.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+              <span class="text-valverde-gold font-bold text-sm block mb-2"><i class="fa-solid fa-arrow-left text-valverde-accentBlue mr-1"></i> Giro a la Izquierda</span>
+              <p class="text-xs text-slate-300">
+                El fluido ingresa a la cámara derecha del pistón. La presión empuja la barra metálica hacia la izquierda, tirando de la mangueta de la rueda.
+              </p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+              <span class="text-valverde-gold font-bold text-sm block mb-2"><i class="fa-solid fa-arrow-right text-valverde-accentBlue mr-1"></i> Giro a la Derecha</span>
+              <p class="text-xs text-slate-300">
+                La válvula conmuta el flujo hidráulico hacia la cámara izquierda. El aceite sobrante regresa al depósito reservorio libremente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: DESPIECE Y PARTES -->
+        <div id="tabContent_despiece" class="hidden space-y-4">
+          <h4 class="font-heading font-bold text-lg text-valverde-gold">Despiece Técnico Exploded View</h4>
+          <p class="text-slate-300 text-xs">
+            Lista de piezas fundamentales en el orden de despiece en taller:
+          </p>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-valverde-gold text-valverde-darkBg font-bold flex items-center justify-center text-xs">1</span>
+              <div>
+                <strong class="text-white block">Terminales de Dirección (Rótulas Exteriores):</strong>
+                Se acoplan a la mangueta de la rueda mediante rosca y tuerca de seguridad con pin de cotter.
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-valverde-gold text-valverde-darkBg font-bold flex items-center justify-center text-xs">2</span>
+              <div>
+                <strong class="text-white block">Bieletas Axiales (Rótulas Interiores):</strong>
+                Roscadas directamente a los extremos del cuerpo de la barra dentada.
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-valverde-gold text-valverde-darkBg font-bold flex items-center justify-center text-xs">3</span>
+              <div>
+                <strong class="text-white block">Fuelles o Guardapolvos de Caucho:</strong>
+                Sellados con abrazaderas metálicas de presión para proteger los retenes.
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-valverde-gold text-valverde-darkBg font-bold flex items-center justify-center text-xs">4</span>
+              <div>
+                <strong class="text-white block">Barra Dentada y Retenes de Teflón/Vitón:</strong>
+                Conjunto impulsor hidráulico sujeto dentro del cuerpo de aluminio anodizado.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ARMADO Y DESARMADO -->
+        <div id="tabContent_armado" class="hidden space-y-5">
+          <h4 class="font-heading font-bold text-lg text-valverde-gold">Procedimiento de Armado y Desarmado en Taller</h4>
+
+          <div class="bg-slate-950 p-4 rounded-xl border-l-4 border-red-500">
+            <h5 class="font-bold text-red-400 text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-wrench"></i> Pasos para Desarmar (Desmonte):
+            </h5>
+            <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1.5">
+              <li>Drenar totalmente el fluido hidráulico retenido en las tuberías con una bandeja de recolección.</li>
+              <li>Aflojar las abrazaderas y retirar los fuelles de hule protectores.</li>
+              <li>Sujetar la barra dentada y desenroscar la bieleta axial con la llave de fijación de bieletas.</li>
+              <li>Quitar la tapa roscada del piñón y el regulador de presión de resorte.</li>
+              <li>Extraer el anillo de seguridad (candado) con pinzas de punta de expansión y sacar la barra dentada suavemente sin rayar el cilindro.</li>
+            </ol>
+          </div>
+
+          <div class="bg-slate-950 p-4 rounded-xl border-l-4 border-emerald-500">
+            <h5 class="font-bold text-emerald-400 text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-check-double"></i> Pasos para Armar y Ajustar:
+            </h5>
+            <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1.5">
+              <li>Limpiar minuciosamente el interior del cuerpo de aluminio con solvente dieléctrico.</li>
+              <li>Instalar kit de retenes hidráulicos nuevos lubricándolos previamente con fluido limpio ATF.</li>
+              <li>Deslizar la barra de cremallera utilizando un cono protector para evitar romper los labios del sello.</li>
+              <li>Ajustar el tornillo de holgura del piñón al torque especificado (aprox. 12-15 Nm) para evitar juego libre.</li>
+              <li>Instalar bieletas axiales, aplicar fija-roscas de torque medio y purgar el aire girando de tope a tope.</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="bg-black/80 p-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+        <span>Taller Colegio Valverde &bull; Instructor Brayan Amado</span>
+        <button onclick="cerrarModalComponente()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold transition-colors">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <section id="sistemas" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+    <div class="text-center mb-12">
+      <span class="bg-valverde-blue/40 text-blue-300 border border-valverde-accentBlue/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+        Módulos Educativos Integrales
+      </span>
+      <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-3">
+        Elige Qué Sistema Quieres Aprender
+      </h2>
+      <div class="w-20 h-1 bg-valverde-gold mx-auto my-3 rounded-full"></div>
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+        Selecciona el sistema de tu interés para explorar sus componentes mecánicos, diagnósticos y mantenimiento.
+      </p>
+    </div>
+
+    <!-- GRID DE SISTEMAS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- SISTEMA 1: DIRECCIÓN -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-gold rounded-2xl p-6 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-dharmachakra"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-white mb-2">Sistema de Dirección</h3>
+        <p class="text-slate-300 text-xs leading-relaxed mb-4">
+          Aprende todo sobre cremalleras hidráulicas, electroasistidas (EPS), bombas hidráulicas, bieletas y alineación.
+        </p>
+        <button onclick="abrirModalComponente('cremallera')" class="text-xs font-bold text-valverde-gold hover:underline inline-flex items-center gap-1">
+          <span>Estudiar Dirección</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- SISTEMA 2: MOTOR -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-gold rounded-2xl p-6 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-xl bg-valverde-blue/20 text-valverde-accentBlue flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-car-battery"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-white mb-2">Sistema de Motor</h3>
+        <p class="text-slate-300 text-xs leading-relaxed mb-4">
+          Despiece del bloque de cilindros, pistones, cigüeñal, culata de válvulas y banda o cadena de tiempo.
+        </p>
+        <button onclick="abrirModalComponente('motor')" class="text-xs font-bold text-valverde-gold hover:underline inline-flex items-center gap-1">
+          <span>Estudiar Motor</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- SISTEMA 3: FRENOS Y SUSPENSIÓN -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-gold rounded-2xl p-6 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-white mb-2">Frenos y Suspensión</h3>
+        <p class="text-slate-300 text-xs leading-relaxed mb-4">
+          Discos ventilados, mordazas (calipers), balatas, amortiguadores MacPherson y brazos de control.
+        </p>
+        <button onclick="abrirModalComponente('frenos')" class="text-xs font-bold text-valverde-gold hover:underline inline-flex items-center gap-1">
+          <span>Estudiar Frenos</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- SISTEMA 4: TRANSMISIÓN Y ELÉCTRICO -->
+      <div class="bg-valverde-cardBg border border-slate-800 hover:border-valverde-gold rounded-2xl p-6 transition-all duration-300 group">
+        <div class="w-14 h-14 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3 class="font-heading font-bold text-xl text-white mb-2">Transmisión & Eléctrico</h3>
+        <p class="text-slate-300 text-xs leading-relaxed mb-4">
+          Cajas manuales y automáticas CVT, alternador, motor de arranque, sensores y diagnóstico OBD2.
+        </p>
+        <button onclick="abrirModalComponente('transmision')" class="text-xs font-bold text-valverde-gold hover:underline inline-flex items-center gap-1">
+          <span>Estudiar Transmisión</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="marcas" class="py-16 bg-slate-900/80 border-t border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+          Marcas e Ingeniería
+        </span>
+        <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-3">
+          Tipos y Marcas de Carros en Taller
+        </h2>
+        <div class="w-20 h-1 bg-valverde-gold mx-auto my-3 rounded-full"></div>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto">
+          Haz clic en cualquier marca para conocer sus características específicas de dirección y motor tratadas en el taller.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        
+        <button onclick="mostrarInfoMarca('Toyota', 'Sistemas VVT-i de tiempo variable y cremalleras hidráulicas/EPS de altísima resistencia. Utilizan fluido ATF Toyota T-IV o WS en dirección y transmisión.')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Toyota</h4>
+          <p class="text-[10px] text-slate-400 mt-1">Tecnología VVT-i</p>
+        </button>
+
+        <button onclick="mostrarInfoMarca('Nissan', 'Tecnología VVEL y transmisiones CVT Xtronic. Cajas de dirección asistidas con sensor de velocidad y cremalleras de doble retén.')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-car-rear"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Nissan</h4>
+          <p class="text-[10px] text-slate-400 mt-1">Motores VVEL / CVT</p>
+        </button>
+
+        <button onclick="mostrarInfoMarca('Honda', 'Motores i-VTEC de alto rendimiento. Direcciones de piñón y cremallera con fluido exclusivo Honda PSF (Power Steering Fluid).')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-car"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Honda</h4>
+          <p class="text-[10px] text-slate-400 mt-1">Sistema i-VTEC</p>
+        </button>
+
+        <button onclick="mostrarInfoMarca('Ford', 'Motores EcoBoost con turbocompresor e inyección directa, combinados con direcciones asistidas electromecánicas EPAS.')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-truck-pickup"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Ford</h4>
+          <p class="text-[10px] text-slate-400 mt-1">EcoBoost & EPAS</p>
+        </button>
+
+        <button onclick="mostrarInfoMarca('Chevrolet', 'Motores Ecotec e inyección directa SIDI. Cajas de dirección de cuerpo reforzado para pickups y vehículos de trabajo.')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-car-battery"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Chevrolet</h4>
+          <p class="text-[10px] text-slate-400 mt-1">Motores Ecotec</p>
+        </button>
+
+        <button onclick="mostrarInfoMarca('Volkswagen', 'Motores TSI / TFSI inyección directa turbo con transmisiones DSG de doble embrague y cremalleras electrohidráulicas.')" class="bg-valverde-cardBg hover:border-valverde-gold border border-slate-800 p-5 rounded-2xl text-center group transition-all duration-300">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-900 flex items-center justify-center text-valverde-gold text-2xl mb-2 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-van-shuttle"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">Volkswagen</h4>
+          <p class="text-[10px] text-slate-400 mt-1">Motores TSI & DSG</p>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="asistente" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- TIPS TÉCNICOS POR BRAYAN AMADO -->
+      <div class="lg:col-span-6 space-y-4">
+        <div>
+          <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            Recomendaciones Directas
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-black text-white mt-2">
+            Tips de Taller por Brayan Amado
+          </h2>
+          <p class="text-xs text-slate-400">Taller Colegio Valverde &bull; Capacitación Técnica</p>
+        </div>
+
+        <div class="bg-valverde-cardBg p-5 rounded-2xl border border-slate-800 flex gap-4 items-start shadow-md">
+          <div class="w-11 h-11 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center flex-shrink-0 text-xl font-bold">
+            <i class="fa-solid fa-oil-can"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm mb-1">1. Inspección del Fluido de Dirección</h4>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Si el aceite de la dirección torna a un tono oscuro/negro o huele a quemado, sus aditivos antidesgaste están agotados. Reemplázalo de inmediato para proteger los retenes internos.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-valverde-cardBg p-5 rounded-2xl border border-slate-800 flex gap-4 items-start shadow-md">
+          <div class="w-11 h-11 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center flex-shrink-0 text-xl font-bold">
+            <i class="fa-solid fa-ear-listen"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm mb-1">2. Ruido o Zumbido al Dar la Vuelta</h4>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Un chillido agudo al girar el volante hasta el tope señala cavitación o aire en la bomba de dirección. Nunca sostengas el volante a tope por más de 5 segundos.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-valverde-cardBg p-5 rounded-2xl border border-slate-800 flex gap-4 items-start shadow-md">
+          <div class="w-11 h-11 rounded-xl bg-valverde-gold/20 text-valverde-gold flex items-center justify-center flex-shrink-0 text-xl font-bold">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-sm mb-1">3. Cuidado Extremo con Fuelles Rotos</h4>
+            <p class="text-slate-300 text-xs leading-relaxed">
+              Un guardapolvo ROTO permite el ingreso de agua y arena a la barra de cremallera. La arena destruye el cromado espejo de la barra en cuestión de días provocando fugas masivas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHATBOT ASISTENTE VIRTUAL DE MECÁNICA -->
+      <div class="lg:col-span-6 bg-valverde-cardBg border-2 border-valverde-blue/60 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[520px]">
+        
+        <div class="bg-valverde-blue p-4 flex items-center justify-between text-white">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-valverde-gold text-valverde-darkBg flex items-center justify-center font-black text-lg">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base">Asistente Virtual de Mecánica</h3>
+              <p class="text-[10px] text-blue-200">Taller Colegio Valverde &bull; En Línea con Brayan Amado</p>
+            </div>
+          </div>
+          <span class="w-3 h-3 bg-emerald-400 rounded-full animate-ping"></span>
+        </div>
+
+        <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-950/80 text-xs">
+          <div class="bg-slate-800 text-slate-200 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] border border-slate-700 shadow-sm">
+            👋 ¡Hola! Soy el asistente técnico interactivo del <strong>Taller Colegio Valverde</strong>. ¿En qué te puedo ayudar hoy? Escribe tu pregunta o presiona los botones sugeridos abajo:
+          </div>
+        </div>
+
+        <div class="p-2.5 bg-slate-900 border-t border-slate-800/80 flex flex-wrap gap-1.5 text-[11px]">
+          <button onclick="preguntarChat('¿Qué fluido usa la dirección hidráulica?')" class="bg-slate-800 hover:bg-valverde-blue text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">
+            💧 Aceite de Dirección
+          </button>
+          <button onclick="preguntarChat('¿Por qué el volante se pone muy duro?')" class="bg-slate-800 hover:bg-valverde-blue text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">
+            ⚙️ Volante Duro
+          </button>
+          <button onclick="preguntarChat('¿Quién es el instructor?')" class="bg-slate-800 hover:bg-valverde-blue text-slate-300 hover:text-white px-2.5 py-1 rounded-lg border border-slate-700 transition-colors">
+            👨‍🏫 Instructor Brayan
+          </button>
+        </div>
+
+        <div class="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
+          <input type="text" id="chatInput" onkeypress="if(event.key==='Enter') enviarMensajeChat()" placeholder="Escribe tu consulta sobre cremallera, motores, etc..." class="flex-1 bg-slate-950 border border-slate-700 text-white text-xs px-3.5 py-2.5 rounded-xl focus:outline-none focus:border-valverde-gold">
+          <button onclick="enviarMensajeChat()" class="bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black px-4 py-2.5 rounded-xl text-xs transition-colors shadow-md">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="evaluacion" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-valverde-cardBg border-2 border-valverde-gold/70 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+      
+      <div class="text-center mb-8">
+        <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+          Evaluación Práctica
+        </span>
+        <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-2">
+          Prueba de Opción Múltiple
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Supervisado por el Instructor <strong class="text-valverde-gold">Brayan Amado</strong> &bull; Taller Colegio Valverde
+        </p>
+      </div>
+
+      <form id="quizForm" class="space-y-6">
+        
+        <!-- PREGUNTA 1 -->
+        <div class="bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-3">
+          <p class="font-bold text-white text-sm sm:text-base">
+            1. ¿Para qué sirve principalmente la cremallera hidráulica en la dirección del auto?
+          </p>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q1" value="A" class="accent-valverde-gold">
+              <span>A) Encender las bujías para iniciar la mezcla de gasolina.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q1" value="B" class="accent-valverde-gold">
+              <span>B) Convertir el giro del volante en movimiento rectilíneo para mover las ruedas con ayuda hidráulica.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q1" value="C" class="accent-valverde-gold">
+              <span>C) Regular la presión del aire acondicionado en la cabina.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 2 -->
+        <div class="bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-3">
+          <p class="font-bold text-white text-sm sm:text-base">
+            2. ¿Qué componente suministra la presión del líquido hidráulico (80-100 bar) hacia la válvula de la cremallera?
+          </p>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q2" value="A" class="accent-valverde-gold">
+              <span>A) La bomba de dirección asistida impulsada por correa.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q2" value="B" class="accent-valverde-gold">
+              <span>B) El alternador del circuito eléctrico.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q2" value="C" class="accent-valverde-gold">
+              <span>C) El filtro de aceite del cárter del motor.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- PREGUNTA 3 -->
+        <div class="bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-3">
+          <p class="font-bold text-white text-sm sm:text-base">
+            3. ¿Qué grave problema causa la rotura de un fuelle (guardapolvo) de la cremallera?
+          </p>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q3" value="A" class="accent-valverde-gold">
+              <span>A) Incrementa la aceleración del motor instantáneamente.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q3" value="B" class="accent-valverde-gold">
+              <span>B) Permite la entrada de agua y polvo rayando la barra de acero y destruyendo retenes.</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-valverde-gold cursor-pointer transition-colors">
+              <input type="radio" name="q3" value="C" class="accent-valverde-gold">
+              <span>C) Ninguno, la cubierta es netamente estética.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- CAMPO NOMBRE DEL ALUMNO -->
+        <div class="pt-2">
+          <label class="block text-xs font-bold text-valverde-gold uppercase mb-1">Nombre Completo del Estudiante:</label>
+          <input type="text" id="studentNameInput" placeholder="Ingresa tu nombre completo para tu certificado..." class="w-full bg-slate-950 border border-slate-700 text-white text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-valverde-gold">
+        </div>
+
+        <button type="button" onclick="evaluarExamen()" class="w-full py-4 bg-valverde-gold hover:bg-valverde-goldHover text-valverde-darkBg font-black text-base rounded-xl transition-all shadow-xl flex items-center justify-center gap-2 glow-gold">
+          <i class="fa-solid fa-graduation-cap text-xl"></i>
+          <span>CALIFICAR EXAMEN Y GENERAR CERTIFICADO</span>
+        </button>
+      </form>
+
+      <!-- QUIZ RESULT & CERTIFICATE -->
+      <div id="quizResultBox" class="hidden mt-8 pt-6 border-t border-slate-800 text-center animate-modal">
+        <div id="scoreBadge" class="inline-block px-6 py-2 rounded-full font-bold text-lg mb-4"></div>
+        <p id="scoreMessage" class="text-sm text-slate-300 mb-6"></p>
+
+        <!-- DIPLOMA / CERTIFICATE -->
+        <div id="certificateContainer" class="hidden bg-slate-950 border-4 border-valverde-gold p-6 sm:p-8 rounded-2xl text-center relative overflow-hidden shadow-2xl">
+          <div class="relative z-10 space-y-4">
+            <div class="flex justify-center mb-2">
+              <div class="w-16 h-16 bg-valverde-darkBlue rounded-xl p-2 border border-valverde-gold">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <path d="M50 10 L55 18 L65 15 L67 25 L77 26 L75 36 L84 40 L79 49 L86 56 L79 62 L83 71 L73 74 L73 84 L63 83 L59 92 L50 88 L41 92 L37 83 L27 84 L27 74 L17 71 L21 62 L14 56 L21 49 L16 40 L25 36 L23 26 L33 25 L35 15 L45 18 Z" fill="#00338D" stroke="#E5A823" stroke-width="2"/>
+                  <circle cx="50" cy="50" r="30" fill="#080c14" />
+                  <path d="M 26 58 C 30 50, 36 44, 46 44 L 58 44 C 66 44, 72 49, 76 58 L 78 62 L 18 62 Z" fill="#E5A823" />
+                </svg>
+              </div>
+            </div>
+
+            <p class="text-xs tracking-widest text-valverde-gold font-bold uppercase">Corporación Valverde</p>
+            <h3 class="font-heading text-2xl sm:text-3xl font-black text-white uppercase tracking-wider">
+              TALLER COLEGIO VALVERDE
+            </h3>
+            <p class="text-xs text-slate-400 uppercase">Certificado de Aprobación Técnica Automotriz</p>
+
+            <p class="text-xs text-slate-300 pt-2">Se otorga la presente constancia a:</p>
+            <h4 id="certStudentName" class="font-heading text-2xl font-black text-valverde-gold underline decoration-valverde-gold/40">
+              Estudiante Registrado
+            </h4>
+
+            <p class="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
+              Por haber aprobado exitosamente la evaluación práctica sobre <strong class="text-white">Cremallera Hidráulica, Diagnóstico y Sistemas Mecánicos Automotrices</strong>.
+            </p>
+
+            <div class="pt-8 grid grid-cols-2 gap-4 max-w-md mx-auto items-end text-xs">
+              <div class="border-t border-slate-600 pt-2">
+                <p class="font-bold text-white">Brayan Amado</p>
+                <p class="text-[10px] text-valverde-gold">Instructor Principal</p>
+              </div>
+
+              <div class="border-t border-slate-600 pt-2">
+                <p class="font-bold text-white">Colegio Valverde</p>
+                <p class="text-[10px] text-slate-400">Sello de Acreditación</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contacto" class="py-16 bg-valverde-darkBlue/80 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="bg-valverde-gold/20 text-valverde-gold border border-valverde-gold/40 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
+          Atención Directa
+        </span>
+        <h2 class="font-heading text-2xl sm:text-4xl font-black text-white mt-2">
+          Contacto con el Instructor Brayan Amado
+        </h2>
+        <div class="w-20 h-1 bg-valverde-gold mx-auto my-3 rounded-full"></div>
+        <p class="text-slate-300 text-sm max-w-lg mx-auto">
+          ¿Tienes dudas sobre los cursos, capacitaciones o mantenimiento técnico en Taller Colegio Valverde? ¡Comunícate por cualquiera de nuestros medios!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        
+        <!-- CARD WHATSAPP / TELEFONO -->
+        <a href="https://wa.me/50247462397" target="_blank" class="bg-valverde-cardBg border-2 border-emerald-500/50 hover:border-emerald-400 p-6 rounded-3xl text-center group transition-all shadow-xl hover:-translate-y-1">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <h3 class="font-heading font-black text-lg text-white mb-1">Teléfono & WhatsApp</h3>
+          <p class="text-xs text-slate-400 mb-4">Haz clic para enviar un mensaje directo</p>
+          <span class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors shadow-lg">
+            +502 4746-2397
+          </span>
+        </a>
+
+        <!-- CARD INSTAGRAM -->
+        <a href="https://instagram.com/__brayan_prz" target="_blank" class="bg-valverde-cardBg border-2 border-pink-500/50 hover:border-pink-400 p-6 rounded-3xl text-center group transition-all shadow-xl hover:-translate-y-1">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <h3 class="font-heading font-black text-lg text-white mb-1">Perfil de Instagram</h3>
+          <p class="text-xs text-slate-400 mb-4">Sigue las novedades e historias del taller</p>
+          <span class="inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white font-black px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors shadow-lg">
+            @__brayan_prz
+          </span>
+        </a>
+
+        <!-- CARD CORREO ELECTRONICO -->
+        <a href="mailto:perezbrayann17@gmail.com" class="bg-valverde-cardBg border-2 border-sky-500/50 hover:border-sky-400 p-6 rounded-3xl text-center group transition-all shadow-xl hover:-translate-y-1">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <h3 class="font-heading font-black text-lg text-white mb-1">Correo Electrónico</h3>
+          <p class="text-xs text-slate-400 mb-4">Envía tus consultas académicas y dudas</p>
+          <span class="inline-block bg-sky-600 hover:bg-sky-500 text-white font-black px-3 py-2.5 rounded-xl text-xs transition-colors shadow-lg break-all">
+            perezbrayann17@gmail.com
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black border-t border-slate-800 py-10 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <h4 class="font-heading font-bold text-base text-white">TALLER COLEGIO VALVERDE</h4>
+        <p class="text-valverde-gold text-xs">Corporación Valverde &bull; Capacitación Técnica Profesional</p>
+        <p class="mt-1 text-slate-500">Instructor: <strong>Brayan Amado</strong> | Tel: +502 4746-2397 | Email: perezbrayann17@gmail.com</p>
+      </div>
+
+      <div class="flex items-center gap-4 text-lg">
+        <a href="https://wa.me/50247462397" target="_blank" class="text-emerald-400 hover:text-emerald-300"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://instagram.com/__brayan_prz" target="_blank" class="text-pink-400 hover:text-pink-300"><i class="fa-brands fa-instagram"></i></a>
+        <a href="mailto:perezbrayann17@gmail.com" class="text-sky-400 hover:text-sky-300"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+
+      <div class="text-slate-500">
+        &copy; 2026 Taller Colegio Valverde. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Toggle Mobile Navigation Drawer */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    /* Interactive Component Data Structure */
+    const datosComponentes = {
+      cremallera: {
+        titulo: "Cremallera Hidráulica de Dirección",
+        sirveHeader: "Función de la Cremallera Hidráulica",
+        sirveText: "La cremallera hidráulica es el mecanismo encargado de transformar el giro del volante en traslación lateral directa hacia las ruedas. Utiliza la presión del fluido ATF (80-100 bar) para multiplicar la fuerza del conductor reduciendo el esfuerzo físico al mínimo.",
+        importanceText: "Permite maniobrar suavemente en parqueos y mantener la estabilidad de trayectoria a altas velocidades sin juego o trepidaciones.",
+        howText: "Al girar el volante, la válvula rotativa conmuta el paso de aceite hacia la cámara izquierda o derecha de la barra dentada. Esto empuja el pistón hidráulico interno sin resistencia física.",
+        partes: [
+          { nombre: "Barra Dentada:", desc: "Acero de alta resistencia cromado a espejo." },
+          { nombre: "Válvula Rotativa:", desc: "Regula el paso de fluido a presión según el giro del volante." },
+          { nombre: "Retenes Hidráulicos:", desc: "Sellos sintéticos de vitón que soportan alta presión sin fugas." },
+          { nombre: "Fuelles Protectores:", desc: "Evitan la entrada de tierra, agua y suciedad a las articulaciones." }
+        ]
+      },
+      bomba: {
+        titulo: "Bomba de Dirección Asistida",
+        sirveHeader: "Función de la Bomba de Dirección",
+        sirveText: "La bomba de dirección succiona aceite hidráulico desde el depósito reservorio e inyecta presión constante hacia la válvula de la cremallera. Es impulsada mediante la correa serpentina de accesorios del motor.",
+        importanceText: "Mantiene la presión hidráulica estable en todo momento de operación del motor.",
+        howText: "Un conjunto de paletas giratorias accionadas por la polea comprimen el fluido en una cámara céntrica enviándolo por tuberías de alta presión.",
+        partes: [
+          { nombre: "Polea de Mando:", desc: "Recibe el movimiento de la correa del motor." },
+          { nombre: "Rotor y Paletas:", desc: "Generan el flujo centrífugo presurizado." },
+          { nombre: "Válvula de Alivio:", desc: "Limita la presión máxima para no reventar mangueras." },
+          { nombre: "Depósito / Reservorio:", desc: "Contiene la reserva de aceite ATF." }
+        ]
+      },
+      motor: {
+        titulo: "Bloque de Motor & Pistones",
+        sirveHeader: "Función del Bloque y Pistonaje",
+        sirveText: "El bloque del motor alberga los cilindros donde ocurre la combustión termodinámica de la mezcla aire/combustible. Transforma el impulso vertical de los pistones en rotación mediante las bielas y el cigüeñal.",
+        importanceText: "Es la fuente de energía motriz que impulsa todo el vehículo y sus accesorios.",
+        howText: "Cumple con los 4 tiempos: Admisión (ingresa aire/combustible), Compresión, Explosión (chispa de bujía impulsa pistón) y Escape (expulsión de gases).",
+        partes: [
+          { nombre: "Bloque de Cilindros:", desc: "Estructura de hierro fundido o aleación de aluminio." },
+          { nombre: "Pistones y Anillos:", desc: "Sellan la cámara y transmiten la expansión." },
+          { nombre: "Cigüeñal:", desc: "Eje giroscópico que convierte movimiento lineal en circular." },
+          { nombre: "Bielas:", desc: "Eslabones de unión entre pistón y cigüeñal." }
+        ]
+      },
+      frenos: {
+        titulo: "Sistema de Frenos & Suspensión",
+        sirveHeader: "Función de Frenos y Amortiguación",
+        sirveText: "El sistema de frenos desacelera el vehículo transformando energía cinemática en calor mediante fricción hidráulica. La suspensión mantiene las ruedas adheridas al piso absorbiendo irregularidades.",
+        importanceText: "Es la primera línea de seguridad activa del vehículo para prevenir colisiones.",
+        howText: "Al pisar el pedal de freno, la bomba principal envía presión a los calipers que comprimen las pastillas contra los discos de freno.",
+        partes: [
+          { nombre: "Discos y Balatas:", desc: "Generan la fricción de frenado." },
+          { nombre: "Calipers (Mordazas):", desc: "Pistones hidráulicos que aprietan las pastillas." },
+          { nombre: "Amortiguadores MacPherson:", desc: "Controlan la oscilación del resorte." },
+          { nombre: "Brazos de Control:", desc: "Mantienen la geometría de la rueda." }
+        ]
+      },
+      transmision: {
+        titulo: "Transmisión & Sistema Eléctrico",
+        sirveHeader: "Función de Transmisión y Electrónica",
+        sirveText: "La transmisión adapta el par de fuerza del motor a las ruedas. El sistema eléctrico administra el encendido, sensores y la carga de la batería a través del alternador.",
+        importanceText: "Permite cambiar velocidades y sincronizar la computadora ECU del auto.",
+        howText: "Los engranajes o poleas CVT multiplican la fuerza neumática según las exigencias de marcha.",
+        partes: [
+          { nombre: "Caja de Cambios:", desc: "Relaciones de marcha manuales o automáticas." },
+          { nombre: "Alternador:", desc: "Genera energía eléctrica y carga la batería." },
+          { nombre: "Motor de Arranque:", desc: "Pone en marcha el cigüeñal al dar llave." },
+          { nombre: "ECU / Computadora:", desc: "Controla inyección y sensores OBD2." }
+        ]
+      }
+    };
+
+    /* Open component modal with dynamic context */
+    function abrirModalComponente(tipo) {
+      const modal = document.getElementById('componentModal');
+      const comp = datosComponentes[tipo] || datosComponentes.cremallera;
+      
+      document.getElementById('modalComponentTitle').textContent = comp.titulo;
+      document.getElementById('modalSirveHeader').textContent = comp.sirveHeader;
+      document.getElementById('modalTextSirve').innerHTML = comp.sirveText;
+      document.getElementById('modalImportanceText').textContent = comp.importanceText;
+      document.getElementById('modalHowItWorksText').textContent = comp.howText;
+
+      /* Render parts list */
+      const partsContainer = document.getElementById('modalPartsBadges');
+      partsContainer.innerHTML = '';
+      comp.partes.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'bg-slate-900 p-2.5 rounded border border-slate-800 text-slate-300';
+        div.innerHTML = `<strong class="text-white block">${p.nombre}</strong> ${p.desc}`;
+        partsContainer.appendChild(div);
+      });
+
+      cambiarTabModal('queSirve');
+      modal.classList.remove('hidden');
+    }
+
+    /* Close component modal */
+    function cerrarModalComponente() {
+      const modal = document.getElementById('componentModal');
+      modal.classList.add('hidden');
+    }
+
+    /* Switch tabs inside modal */
+    function cambiarTabModal(tabName) {
+      const tabs = ['queSirve', 'comoFunciona', 'despiece', 'armado'];
+      
+      tabs.forEach((t, index) => {
+        const btn = document.getElementById(`tabBtn${index + 1}`);
+        const content = document.getElementById(`tabContent_${t}`);
+
+        if (t === tabName) {
+          content.classList.remove('hidden');
+          btn.classList.add('text-valverde-gold', 'border-valverde-gold', 'bg-white/5');
+          btn.classList.remove('text-slate-400', 'border-transparent');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('text-valverde-gold', 'border-valverde-gold', 'bg-white/5');
+          btn.classList.add('text-slate-400', 'border-transparent');
+        }
+      });
+    }
+
+    /* Show brand specific information modal */
+    function mostrarInfoMarca(marca, descripcion) {
+      const modal = document.getElementById('componentModal');
+      document.getElementById('modalComponentTitle').textContent = `Módulo Técnico: ${marca}`;
+      document.getElementById('modalSirveHeader').textContent = `Mantenimiento e Ingeniería de ${marca}`;
+      document.getElementById('modalTextSirve').innerHTML = `<strong>Taller Colegio Valverde — ${marca}:</strong><br><br>${descripcion}<br><br><em>Instructor a cargo: Brayan Amado</em>`;
+      document.getElementById('modalImportanceText').textContent = `Consulta con el Instructor Brayan Amado (+502 4746-2397 / perezbrayann17@gmail.com) para procedimientos específicos de diagnóstico en esta marca.`;
+      
+      cambiarTabModal('queSirve');
+      modal.classList.remove('hidden');
+    }
+
+    /* Virtual Assistant Chat logic */
+    function preguntarChat(texto) {
+      document.getElementById('chatInput').value = texto;
+      enviarMensajeChat();
+    }
+
+    function enviarMensajeChat() {
+      const input = document.getElementById('chatInput');
+      const query = input.value.trim();
+      if (!query) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+
+      /* User message bubble */
+      const userDiv = document.createElement('div');
+      userDiv.className = 'bg-valverde-blue text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] ml-auto text-xs shadow-sm';
+      userDiv.textContent = query;
+      chatMessages.appendChild(userDiv);
+
+      input.value = '';
+
+      /* Simulated bot response */
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'bg-slate-800 text-slate-200 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] text-xs border border-slate-700 shadow-sm';
+
+        const q = query.toLowerCase();
+        if (q.includes('cremallera') || q.includes('direccion') || q.includes('girar')) {
+          botDiv.innerHTML = "La <strong>cremallera hidráulica</strong> multiplica la fuerza al girar utilizando presión de aceite ATF. Si sientes la dirección dura o con ruidos, revisa fugas en los retenes o falta de tensión en la banda de la bomba.";
+        } else if (q.includes('aceite') || q.includes('liquido') || q.includes('atf') || q.includes('fluido')) {
+          botDiv.innerHTML = "Usa líquido hidráulico especificado por el fabricante (tipo <strong>ATF Dexron III/VI</strong> o PSF sintético). Se recomienda reemplazarlo cada 40,000 kilómetros.";
+        } else if (q.includes('instructor') || q.includes('brayan') || q.includes('profesor') || q.includes('valverde') || q.includes('contacto') || q.includes('correo')) {
+          botDiv.innerHTML = "El instructor a cargo es <strong>Brayan Amado</strong> en <strong>Taller Colegio Valverde</strong>.<br>📱 WhatsApp: <strong>+502 4746-2397</strong><br>📷 Instagram: <strong>@__brayan_prz</strong><br>✉️ Correo: <strong>perezbrayann17@gmail.com</strong>";
+        } else if (q.includes('duro') || q.includes('ruido') || q.includes('falla')) {
+          botDiv.innerHTML = "Un volante duro suele ser causado por: 1) Nivel bajo de aceite hidráulico, 2) Correa suelta de la bomba de dirección, 3) Fugas en retenes de cremallera o 4) Aire retenido en las mangueras.";
+        } else {
+          botDiv.innerHTML = "¡Excelente consulta técnica! En el taller Colegio Valverde realizamos diagnósticos de presión, revisión de bieletas y prueba de retenes. Si deseas realizar la evaluación, desplázate a la sección de Examen.";
+        }
+
+        chatMessages.appendChild(botDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 350);
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    /* Quiz evaluation logic */
+    function evaluarExamen() {
+      const respuestasCorrectas = { q1: 'B', q2: 'A', q3: 'B' };
+      let puntos = 0;
+
+      for (let key in respuestasCorrectas) {
+        const seleccion = document.querySelector(`input[name="${key}"]:checked`);
+        if (seleccion && seleccion.value === respuestasCorrectas[key]) {
+          puntos++;
+        }
+      }
+
+      const resultBox = document.getElementById('quizResultBox');
+      const scoreBadge = document.getElementById('scoreBadge');
+      const scoreMessage = document.getElementById('scoreMessage');
+      const certContainer = document.getElementById('certificateContainer');
+      const nameInput = document.getElementById('studentNameInput').value.trim();
+
+      resultBox.classList.remove('hidden');
+
+      if (puntos >= 2) {
+        scoreBadge.className = "inline-block px-6 py-2 rounded-full font-bold text-lg mb-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+        scoreBadge.textContent = `¡FELICIDADES! APROBADO (${puntos}/3 aciertos)`;
+        scoreMessage.textContent = "Has demostrado conocimientos sólidos en dirección y cremalleras hidráulicas.";
+        
+        document.getElementById('certStudentName').textContent = nameInput ? nameInput : "Estudiante Destacado";
+        certContainer.classList.remove('hidden');
+      } else {
+        scoreBadge.className = "inline-block px-6 py-2 rounded-full font-bold text-lg mb-4 bg-red-500/20 text-red-400 border border-red-500/40";
+        scoreBadge.textContent = `RESULTADO: (${puntos}/3 aciertos)`;
+        scoreMessage.textContent = "Te recomendamos revisar el módulo de Cremallera Hidráulica e intentarlo nuevamente.";
+        certContainer.classList.add('hidden');
+      }
+
+      resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
